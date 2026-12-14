@@ -1,0 +1,19 @@
+[package]
+name = "jaspe-workspace"
+description = "Multi-project workspace registry for Jaspe CLI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+jaspe-utils.workspace = true
+jaspe-inspector.workspace = true
+serde.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

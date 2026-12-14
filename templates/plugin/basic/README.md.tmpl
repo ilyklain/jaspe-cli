@@ -1,0 +1,50 @@
+# {{ name }}
+
+{{ description }}
+
+A Jaspe plugin built from the `basic` template. It runs as a sandboxed WebAssembly module and
+talks to Jaspe over a small JSON protocol (see `src/sdk.rs`).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `jaspe {{ package_name }} hello [name] [--shout]` | Prints a greeting. Without a name it uses the project name. |
+| `jaspe {{ package_name }} info` | Shows the context Jaspe passes to the plugin. |
+
+## Configuration
+
+Set options in the project's `jaspe.toml`:
+
+```toml
+[plugins.{{ package_name }}]
+greeting = "Hej"
+```
+
+The options are declared in `plugin.toml` under `[[options]]`; Jaspe validates them before the plugin runs.
+
+## Build, test, install
+
+```sh
+rustup target add wasm32-wasip1
+cargo test
+cargo build --release --target wasm32-wasip1
+jaspe plugin install .
+jaspe {{ package_name }} hello
+```
+
+Or use the tasks in `jaspe.toml`: `jaspe run test`, `jaspe run build`, `jaspe run install`, `jaspe run pack`.
+
+## Permissions
+
+This plugin requests no filesystem, network or environment access. It may read its own table from
+`jaspe.toml` (`project_config = "plugin"`). Change `[capabilities]` in `plugin.toml` to request more;
+Jaspe asks the user to approve every permission when the plugin is installed or updated.
+
+## Publishing
+
+1. Push the repository to GitHub and tag a release (`git tag v0.1.0 && git push --tags`).
+2. The included `release.yml` workflow builds the module and attaches `<repository>.tar.gz` to the release.
+3. Users install it with `jaspe plugin install github:<owner>/<repository>`.
+
+You can also run `jaspe plugin pack` to produce `dist/{{ package_name }}-<version>.tar.gz` locally.

@@ -1,0 +1,56 @@
+[plugin]
+name = "{{ package_name }}"
+version = "0.1.0"
+description = "{{ description }}"
+authors = ["{{ author }}"]
+license = "MIT"
+
+[compatibility]
+jaspe = ">=0.1.0"
+protocol = 1
+
+[entry]
+kind = "wasm"
+file = "target/wasm32-wasip1/release/{{ package_name }}.wasm"
+
+[[commands]]
+name = "tree"
+description = "Print the directory tree"
+usage = "jaspe {{ package_name }} tree [path] [--depth N]"
+
+[[commands]]
+name = "find"
+description = "Find files whose path contains some text"
+usage = "jaspe {{ package_name }} find <text>"
+
+[[commands]]
+name = "summary"
+description = "Count files and bytes by extension"
+usage = "jaspe {{ package_name }} summary"
+
+[[commands]]
+name = "report"
+description = "Write the summary to reports/files.json"
+usage = "jaspe {{ package_name }} report"
+
+[capabilities]
+filesystem_read = ["."]
+filesystem_write = ["reports"]
+project_config = "plugin"
+
+[[options]]
+name = "ignore"
+type = "string"
+default = ".git,target,node_modules,dist,.jaspe"
+description = "Comma-separated directory names to skip"
+
+[[options]]
+name = "max_depth"
+type = "integer"
+default = 3
+description = "Default depth of the tree command"
+
+[limits]
+timeout_secs = 20
+memory_mb = 64
+max_output_kb = 512

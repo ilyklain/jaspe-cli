@@ -1,0 +1,10 @@
+[template]
+name = "filesystem"
+version = "1.0.0"
+description = "Plugin that reads the project tree and writes a report inside an approved directory"
+kind = "plugin"
+tags = ["plugin", "wasm", "filesystem"]
+min_jaspe = ">=0.1.0"
+
+[hooks]
+post_create = ["cargo build --release --target wasm32-wasip1"]

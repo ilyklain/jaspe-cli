@@ -1,0 +1,33 @@
+# {{ name }}
+
+{{ description }}
+
+Next.js (App Router) with TypeScript, a `/api/health` endpoint and Vitest, scaffolded by Jaspe CLI.
+
+## Getting started
+
+```sh
+npm install
+jaspe dev          # or: npm run dev
+```
+
+Open <http://localhost:3000>.
+
+## Everyday commands
+
+| Command | Purpose |
+| --- | --- |
+| `jaspe dev` | Start the development server |
+| `jaspe build` | Production build (output in `.next`) |
+| `jaspe run check` | Type check and run the tests |
+| `jaspe clean` | Remove build output (`jaspe clean --deps` also removes `node_modules`) |
+| `jaspe inspect` | Summarise the project and its tooling |
+
+## Structure
+
+| Path | Contents |
+| --- | --- |
+| `app/` | Routes, layouts and components |
+| `app/api/health/route.ts` | JSON health endpoint |
+| `lib/` | Framework-independent logic, covered by `*.test.ts` |
+| `jaspe.toml` | Tasks, environment and clean rules used by Jaspe |

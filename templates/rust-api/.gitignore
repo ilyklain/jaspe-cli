@@ -1,0 +1,4 @@
+/target
+.env
+.jaspe/
+.DS_Store

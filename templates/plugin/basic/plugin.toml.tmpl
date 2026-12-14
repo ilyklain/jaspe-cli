@@ -1,0 +1,38 @@
+[plugin]
+name = "{{ package_name }}"
+version = "0.1.0"
+description = "{{ description }}"
+authors = ["{{ author }}"]
+license = "MIT"
+
+[compatibility]
+jaspe = ">=0.1.0"
+protocol = 1
+
+[entry]
+kind = "wasm"
+file = "target/wasm32-wasip1/release/{{ package_name }}.wasm"
+
+[[commands]]
+name = "hello"
+description = "Print a greeting"
+usage = "jaspe {{ package_name }} hello [name] [--shout]"
+
+[[commands]]
+name = "info"
+description = "Show what Jaspe tells the plugin about its environment"
+usage = "jaspe {{ package_name }} info"
+
+[capabilities]
+project_config = "plugin"
+
+[[options]]
+name = "greeting"
+type = "string"
+default = "Hello"
+description = "Word used by the hello command"
+
+[limits]
+timeout_secs = 10
+memory_mb = 64
+max_output_kb = 256

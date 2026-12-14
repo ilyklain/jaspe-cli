@@ -1,0 +1,50 @@
+[plugin]
+name = "{{ package_name }}"
+version = "0.1.0"
+description = "{{ description }}"
+authors = ["{{ author }}"]
+license = "MIT"
+
+[compatibility]
+jaspe = ">=0.1.0"
+protocol = 1
+
+[entry]
+kind = "wasm"
+file = "target/wasm32-wasip1/release/{{ package_name }}.wasm"
+
+[[commands]]
+name = "repo"
+description = "Show a repository's key facts"
+usage = "jaspe {{ package_name }} repo [owner/name]"
+
+[[commands]]
+name = "releases"
+description = "List the latest releases"
+usage = "jaspe {{ package_name }} releases [owner/name] [--limit N]"
+
+[[commands]]
+name = "issues"
+description = "List issues (pull requests are excluded)"
+usage = "jaspe {{ package_name }} issues [owner/name] [--state open|closed|all] [--limit N]"
+
+[capabilities]
+network = ["api.github.com"]
+env = ["GITHUB_TOKEN"]
+project_config = "plugin"
+
+[[options]]
+name = "default_repo"
+type = "string"
+description = "Repository used when none is given, as owner/name"
+
+[[options]]
+name = "limit"
+type = "integer"
+default = 5
+description = "How many releases or issues to list"
+
+[limits]
+timeout_secs = 30
+memory_mb = 64
+max_output_kb = 512

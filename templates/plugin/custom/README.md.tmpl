@@ -1,0 +1,58 @@
+# {{ name }}
+
+{{ description }}
+
+A blank Jaspe plugin built from the `custom` template. It compiles to a sandboxed WebAssembly module,
+registers one command (`{{ command_name }}`) and requests no permissions. Use it as the starting point for anything
+that is not covered by the other plugin templates.
+
+## How a plugin works
+
+1. Jaspe starts the module with a JSON request on standard input (`command`, `args`, validated `config`,
+   `project`, and the environment variables you were granted).
+2. The plugin writes one JSON response to standard output: `ok`, an optional `message`, display `blocks`
+   (`text`, `success`, `warning`, `table`, `keyvalue`, `list`, `json`), optional machine-readable `data`, or an `error`
+   with `code`, `message` and `hint`.
+3. Anything written to standard error is captured as a log. A crash, timeout or invalid response is reported as a
+   plugin error; it never takes Jaspe down.
+
+`src/sdk.rs` wraps that protocol (`Request`, `Output`, `Failure`, argument parsing, HTTP, logging), so handlers are plain
+functions: `fn(&Request) -> Result<Output>`.
+
+## Adding a command
+
+1. Create `src/commands/<name>.rs` with a handler.
+2. Register it in `COMMANDS` in `src/lib.rs`.
+3. Declare it under `[[commands]]` in `plugin.toml`.
+4. Add a test in `tests/commands.rs`.
+
+## Asking for capabilities
+
+Everything is denied by default. Add what you need to `[capabilities]` in `plugin.toml`:
+
+| Need | Manifest entry | In code |
+| --- | --- | --- |
+| Read project files | `filesystem_read = ["src"]` | `std::fs` on `request.project_path("src")` |
+| Write project files | `filesystem_write = ["reports"]` | `std::fs::write` below `/project/reports` |
+| Call an API | `network = ["api.example.com"]` | `sdk::HostTransport.send(&HttpRequest::get(...))` |
+| Read environment variables | `env = ["MY_TOKEN"]` | `request.env` |
+| Read your config | `project_config = "plugin"` | `request.config` |
+| Read the whole `jaspe.toml` | `project_config = "full"` | `request.project.config` |
+
+Declare user-facing settings as `[[options]]` (`string`, `bool`, `integer` or `choice`). Jaspe validates them
+against the project's `[plugins.{{ package_name }}]` table and applies defaults before your code runs.
+
+## Build, test, install
+
+```sh
+rustup target add wasm32-wasip1
+cargo test
+cargo build --release --target wasm32-wasip1
+jaspe plugin install .
+jaspe {{ package_name }} {{ command_name }} hello
+```
+
+## Publishing
+
+Tag a release on GitHub; the included workflow attaches `<repository>.tar.gz`, which users install with
+`jaspe plugin install github:<owner>/<repository>`.

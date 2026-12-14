@@ -1,0 +1,49 @@
+# {{ name }}
+
+{{ description }}
+
+A Jaspe plugin built from the `github` template. It reads public data from the GitHub REST API through
+Jaspe's permissioned network bridge. It may only contact `api.github.com`, and it can see `GITHUB_TOKEN` only
+if you approve the `env` permission when installing it.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `jaspe {{ package_name }} repo [owner/name]` | Stars, forks, open issues, language, license, default branch. |
+| `jaspe {{ package_name }} releases [owner/name] [--limit N]` | The latest releases, flagged stable or pre-release. |
+| `jaspe {{ package_name }} issues [owner/name] [--state open\|closed\|all] [--limit N]` | Issues without pull requests. |
+
+## Configuration
+
+```toml
+[plugins.{{ package_name }}]
+default_repo = "rust-lang/rust"
+limit = 10
+```
+
+Unauthenticated requests share GitHub's low rate limit. Export `GITHUB_TOKEN` to raise it or to read private repositories.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/github.rs` | Repository name validation and a small API client with error mapping |
+| `src/commands/mod.rs` | The three command handlers |
+| `src/sdk.rs` | Protocol helpers and the `Transport` trait |
+| `tests/commands.rs` | Tests with canned API responses; they never touch the network |
+
+## Build, test, install
+
+```sh
+rustup target add wasm32-wasip1
+cargo test
+cargo build --release --target wasm32-wasip1
+jaspe plugin install .
+jaspe {{ package_name }} repo rust-lang/rust
+```
+
+## Publishing
+
+Tag a release on GitHub; the included workflow attaches `<repository>.tar.gz`, which users install with
+`jaspe plugin install github:<owner>/<repository>`.

@@ -1,0 +1,59 @@
+# {{ name }}
+
+{{ description }}
+
+A Jaspe plugin built from the `filesystem` template. It demonstrates sandboxed file access: the
+WebAssembly module can only see directories that Jaspe mounts for it, and only after the user approved them.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `jaspe {{ package_name }} tree [path] [--depth N]` | Prints the directory tree with file sizes. |
+| `jaspe {{ package_name }} find <text>` | Lists files whose path contains the text. |
+| `jaspe {{ package_name }} summary` | Counts files and bytes per extension. |
+| `jaspe {{ package_name }} report` | Writes the summary to `reports/files.json`. |
+
+## Permissions
+
+```toml
+[capabilities]
+filesystem_read = ["."]
+filesystem_write = ["reports"]
+```
+
+The project directory is mounted read-only at `/project`, and `reports/` is mounted read-write at `/project/reports`.
+Writes anywhere else fail. Narrow `filesystem_read` (for example `["src", "docs"]`) to request less access.
+Paths must be relative and may not contain `..`.
+
+## Configuration
+
+```toml
+[plugins.{{ package_name }}]
+ignore = ".git,target,node_modules"
+max_depth = 4
+```
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/scan.rs` | Directory walking and path checks |
+| `src/commands/mod.rs` | The four command handlers |
+| `src/lib.rs` | `handle_in(request, root)` takes the project root, so tests can use a temporary directory |
+| `tests/commands.rs` | Tests that run against real temporary directories |
+
+## Build, test, install
+
+```sh
+rustup target add wasm32-wasip1
+cargo test
+cargo build --release --target wasm32-wasip1
+jaspe plugin install .
+jaspe {{ package_name }} summary
+```
+
+## Publishing
+
+Tag a release on GitHub; the included workflow attaches `<repository>.tar.gz`, which users install with
+`jaspe plugin install github:<owner>/<repository>`.

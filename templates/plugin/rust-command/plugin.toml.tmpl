@@ -1,0 +1,49 @@
+[plugin]
+name = "{{ package_name }}"
+version = "0.1.0"
+description = "{{ description }}"
+authors = ["{{ author }}"]
+license = "MIT"
+
+[compatibility]
+jaspe = ">=0.1.0"
+protocol = 1
+
+[entry]
+kind = "wasm"
+file = "target/wasm32-wasip1/release/{{ package_name }}.wasm"
+
+[[commands]]
+name = "case"
+description = "Convert text to another naming style"
+usage = "jaspe {{ package_name }} case [kebab|snake|camel|pascal|title|upper|lower] <text...>"
+
+[[commands]]
+name = "slug"
+description = "Turn text into a URL-friendly slug"
+usage = "jaspe {{ package_name }} slug <text...> [--max N]"
+
+[[commands]]
+name = "stats"
+description = "Count characters, words and lines in the given text"
+usage = "jaspe {{ package_name }} stats <text...>"
+
+[capabilities]
+
+[[options]]
+name = "default_style"
+type = "choice"
+choices = ["kebab", "snake", "camel", "pascal", "title", "upper", "lower"]
+default = "kebab"
+description = "Style used by `case` when none is given"
+
+[[options]]
+name = "slug_max_length"
+type = "integer"
+default = 60
+description = "Default maximum length of slugs"
+
+[limits]
+timeout_secs = 10
+memory_mb = 64
+max_output_kb = 256

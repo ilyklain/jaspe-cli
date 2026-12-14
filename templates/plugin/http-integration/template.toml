@@ -1,0 +1,16 @@
+[template]
+name = "http-integration"
+version = "1.0.0"
+description = "Plugin that talks to an HTTP API through Jaspe's permissioned network access"
+kind = "plugin"
+tags = ["plugin", "wasm", "http", "api"]
+min_jaspe = ">=0.1.0"
+
+[[variables]]
+name = "api_host"
+prompt = "API host the plugin may call (no scheme)"
+default = "httpbin.org"
+required = true
+
+[hooks]
+post_create = ["cargo build --release --target wasm32-wasip1"]

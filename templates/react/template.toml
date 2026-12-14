@@ -1,0 +1,20 @@
+[template]
+name = "react"
+version = "1.0.0"
+description = "React with Vite and TypeScript, a tested utility module and strict type checking"
+kind = "project"
+tags = ["node", "react", "vite", "typescript"]
+min_jaspe = ">=0.1.0"
+
+[[variables]]
+name = "use_docker"
+prompt = "Include a Dockerfile (nginx)?"
+kind = "bool"
+default = "false"
+
+[[conditional]]
+when = "use_docker"
+paths = ["Dockerfile", ".dockerignore", "nginx.conf"]
+
+[hooks]
+post_create = ["npm install"]

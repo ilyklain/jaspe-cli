@@ -1,0 +1,57 @@
+# {{ name }}
+
+{{ description }}
+
+A Jaspe plugin built from the `rust-command` template. It shows how to structure a plugin with several
+commands, parse positional arguments, `--option value` pairs and flags, read validated options, and return
+structured output (success lines, key/value sections, tables and machine-readable data).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `jaspe {{ package_name }} case [style] <text...>` | Converts text to `kebab`, `snake`, `camel`, `pascal`, `title`, `upper` or `lower`. |
+| `jaspe {{ package_name }} slug <text...> [--max N]` | Builds an ASCII, URL-friendly slug. |
+| `jaspe {{ package_name }} stats <text...>` | Counts characters, words and lines and ranks common words. |
+
+Put `--json` before the plugin name (`jaspe --json {{ package_name }} slug hello`) to get the structured result instead of formatted output.
+
+## Configuration
+
+```toml
+[plugins.{{ package_name }}]
+default_style = "snake"
+slug_max_length = 40
+```
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `plugin.toml` | Manifest: commands, options, permissions, limits |
+| `src/sdk.rs` | Small helper layer for the Jaspe plugin protocol (requests, output blocks, HTTP, logging) |
+| `src/lib.rs` | Routes a command name to its handler |
+| `src/commands/` | One module per command |
+| `tests/commands.rs` | Tests that call handlers directly on your machine, no WebAssembly runtime needed |
+
+To add a command: write a handler `fn(&Request) -> Result<Output>`, route it in `src/lib.rs`, and declare it
+under `[[commands]]` in `plugin.toml`.
+
+## Build, test, install
+
+```sh
+rustup target add wasm32-wasip1
+cargo test
+cargo build --release --target wasm32-wasip1
+jaspe plugin install .
+jaspe {{ package_name }} case pascal "my new plugin"
+```
+
+## Permissions
+
+None. The plugin cannot read files, use the network or see environment variables.
+
+## Publishing
+
+Tag a release on GitHub; the included workflow attaches `<repository>.tar.gz`, which users install with
+`jaspe plugin install github:<owner>/<repository>`. `jaspe plugin pack` builds the same kind of archive locally.

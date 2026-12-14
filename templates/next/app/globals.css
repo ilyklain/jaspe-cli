@@ -1,0 +1,63 @@
+:root {
+  --ink: #1d1a17;
+  --paper: #faf7f2;
+  --accent: #b5483a;
+  --muted: #6b645c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.shell {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 2.5rem;
+}
+
+.lead {
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+.status {
+  display: flex;
+  gap: 1rem;
+  margin: 0.25rem 0;
+}
+
+.status-label {
+  min-width: 5rem;
+  color: var(--muted);
+}
+
+.links {
+  margin-top: 2rem;
+  padding-left: 1.2rem;
+}
+
+a {
+  color: var(--accent);
+}

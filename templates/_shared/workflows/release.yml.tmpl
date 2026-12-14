@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+      - run: cargo test
+      - run: cargo build --release --target wasm32-wasip1
+      - name: Package
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          tar -czf "$REPO.tar.gz" plugin.toml README.md target/wasm32-wasip1/release/{{ package_name }}.wasm
+      - name: Publish
+        env:
+          GH_TOKEN: $\{{ secrets.GITHUB_TOKEN }}
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          gh release create "$GITHUB_REF_NAME" "$REPO.tar.gz" --generate-notes

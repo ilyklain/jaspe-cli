@@ -1,0 +1,42 @@
+[package]
+name = "jaspe-cli"
+description = "Jaspe CLI: a developer toolkit for scaffolding, running, inspecting and extending projects"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["cli", "developer-tools", "scaffolding", "plugins", "wasm"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "jaspe"
+path = "src/main.rs"
+
+[dependencies]
+jaspe-utils.workspace = true
+jaspe-config.workspace = true
+jaspe-cache.workspace = true
+jaspe-template.workspace = true
+jaspe-plugin.workspace = true
+jaspe-runtime.workspace = true
+jaspe-workspace.workspace = true
+jaspe-inspector.workspace = true
+jaspe-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+console.workspace = true
+dialoguer.workspace = true
+indicatif.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+wat = "1"

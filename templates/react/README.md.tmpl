@@ -1,0 +1,33 @@
+# {{ name }}
+
+{{ description }}
+
+React 19 with Vite and TypeScript, scaffolded by Jaspe CLI.
+
+## Getting started
+
+```sh
+npm install
+jaspe dev          # or: npm run dev
+```
+
+Open <http://localhost:5173>.
+
+## Everyday commands
+
+| Command | Purpose |
+| --- | --- |
+| `jaspe dev` | Start the Vite dev server |
+| `jaspe build` | Type check and build into `dist/` |
+| `jaspe run check` | Type check and run the tests |
+| `jaspe deploy --dry-run` | Preview packaging `dist/` into `releases/` |
+| `jaspe clean` | Remove build output (`jaspe clean --deps` also removes `node_modules`) |
+
+## Structure
+
+| Path | Contents |
+| --- | --- |
+| `src/App.tsx` | Application root |
+| `src/components/` | UI components |
+| `src/lib/` | Plain TypeScript modules with tests |
+| `jaspe.toml` | Tasks, environment, clean and deploy settings used by Jaspe |

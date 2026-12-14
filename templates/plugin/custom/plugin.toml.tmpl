@@ -1,0 +1,26 @@
+[plugin]
+name = "{{ package_name }}"
+version = "0.1.0"
+description = "{{ description }}"
+authors = ["{{ author }}"]
+license = "MIT"
+
+[compatibility]
+jaspe = ">=0.1.0"
+protocol = 1
+
+[entry]
+kind = "wasm"
+file = "target/wasm32-wasip1/release/{{ package_name }}.wasm"
+
+[[commands]]
+name = "{{ command_name }}"
+description = "Example command: echoes what the plugin receives"
+usage = "jaspe {{ package_name }} {{ command_name }} [args...]"
+
+[capabilities]
+
+[limits]
+timeout_secs = 10
+memory_mb = 64
+max_output_kb = 256

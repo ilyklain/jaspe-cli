@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = ["crates/jaspe-utils", "crates/jaspe-config", "crates/jaspe-cache", "crates/jaspe-inspector", "crates/jaspe-template", "crates/jaspe-workspace", "crates/jaspe-runtime", "crates/jaspe-plugin", "crates/jaspe-core", "crates/jaspe-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+authors = ["Jaspe Contributors"]
+repository = "https://github.com/jaspe-cli/jaspe"
+
+[workspace.dependencies]
+jaspe-utils = { path = "crates/jaspe-utils", version = "0.1.0" }
+jaspe-config = { path = "crates/jaspe-config", version = "0.1.0" }
+jaspe-cache = { path = "crates/jaspe-cache", version = "0.1.0" }
+jaspe-template = { path = "crates/jaspe-template", version = "0.1.0" }
+jaspe-inspector = { path = "crates/jaspe-inspector", version = "0.1.0" }
+jaspe-workspace = { path = "crates/jaspe-workspace", version = "0.1.0" }
+jaspe-runtime = { path = "crates/jaspe-runtime", version = "0.1.0" }
+jaspe-plugin = { path = "crates/jaspe-plugin", version = "0.1.0" }
+jaspe-core = { path = "crates/jaspe-core", version = "0.1.0" }
+
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+toml_edit = "0.25"
+semver = { version = "1", features = ["serde"] }
+clap = { version = "4.5", features = ["derive", "env", "wrap_help"] }
+clap_complete = "4.5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+console = "0.16"
+indicatif = "0.18"
+dialoguer = { version = "0.12", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+flate2 = "1"
+tar = "0.4"
+sha2 = "0.10"
+include_dir = "0.7"
+globset = "0.4"
+dirs = "6"
+which = "8"
+tempfile = "3"
+wasmtime = { version = "51", default-features = false, features = ["runtime", "cranelift", "std", "parallel-compilation", "gc", "gc-drc", "component-model", "pooling-allocator"] }
+wasmtime-wasi = { version = "51", default-features = false, features = ["p1"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

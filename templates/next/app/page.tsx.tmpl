@@ -1,0 +1,21 @@
+import { Status } from "./components/status";
+import { describeUptime } from "@/lib/uptime";
+
+export const dynamic = "force-dynamic";
+
+export default function HomePage() {
+  const started = new Date().toISOString();
+  return (
+    <main className="shell">
+      <p className="eyebrow">Created with Jaspe CLI</p>
+      <h1>{{ name }}</h1>
+      <p className="lead">{{ description }}</p>
+      <Status label="Rendered" value={started} />
+      <Status label="Uptime" value={describeUptime(process.uptime())} />
+      <ul className="links">
+        <li><a href="/api/health">Health endpoint</a></li>
+        <li><a href="https://nextjs.org/docs">Next.js documentation</a></li>
+      </ul>
+    </main>
+  );
+}

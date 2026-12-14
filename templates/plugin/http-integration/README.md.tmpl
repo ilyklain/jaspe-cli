@@ -1,0 +1,59 @@
+# {{ name }}
+
+{{ description }}
+
+A Jaspe plugin built from the `http-integration` template. It calls an HTTP API through the host's
+permissioned network access: the WebAssembly module has no sockets of its own, and Jaspe only forwards requests to hosts
+the plugin declared and the user approved. The generated plugin may contact `{{ api_host }}`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `jaspe {{ package_name }} get <path>` | GET `<base_url>/<path>` and show status, headers summary and body. |
+| `jaspe {{ package_name }} post <path> '<json>'` | POST a JSON document. The body is validated before anything is sent. |
+| `jaspe {{ package_name }} check` | Report whether the API is reachable and whether a token is configured. |
+
+## Configuration and secrets
+
+```toml
+[plugins.{{ package_name }}]
+base_url = "https://{{ api_host }}"
+max_body_chars = 2000
+```
+
+The token is never stored in `jaspe.toml`. Export `API_TOKEN` in your shell (or define it with `jaspe env set API_TOKEN=...`);
+the plugin receives it only if you approved the `env` permission, and sends it as `Authorization: Bearer <token>`.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/commands/client.rs` | Small client that builds URLs and attaches the token |
+| `src/commands/mod.rs` | The `get`, `post` and `check` handlers |
+| `src/sdk.rs` | Protocol helpers, including the `Transport` trait |
+| `tests/commands.rs` | Tests with a canned transport, so they never touch the network |
+
+Handlers receive a `&dyn Transport`. In production that is `HostTransport` (the Jaspe network bridge);
+in tests it is a stub that records requests and returns canned responses.
+
+## Calling other hosts
+
+Add every host to `network` in `plugin.toml` (`"api.example.com"` or `"*.example.com"`). Redirects are not followed,
+so use the final URL. Jaspe limits a run to 64 requests and a total of 30 seconds per request.
+
+## Build, test, install
+
+```sh
+rustup target add wasm32-wasip1
+cargo test
+cargo build --release --target wasm32-wasip1
+jaspe plugin install .
+jaspe {{ package_name }} check
+```
+
+## Publishing
+
+Tag a release on GitHub; the included workflow attaches `<repository>.tar.gz`, which users install with
+`jaspe plugin install github:<owner>/<repository>`. Users see the requested `network` and `env` permissions
+before they approve the installation.

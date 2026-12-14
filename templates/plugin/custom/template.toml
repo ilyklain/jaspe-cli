@@ -1,0 +1,17 @@
+[template]
+name = "custom"
+version = "1.0.0"
+description = "Blank plugin skeleton: one command, a handler registry, no permissions"
+kind = "plugin"
+tags = ["plugin", "wasm", "skeleton"]
+min_jaspe = ">=0.1.0"
+
+[[variables]]
+name = "command_name"
+prompt = "Name of the first command"
+default = "run"
+validate = "identifier"
+required = true
+
+[hooks]
+post_create = ["cargo build --release --target wasm32-wasip1"]

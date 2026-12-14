@@ -1,0 +1,26 @@
+[template]
+name = "rust-api"
+version = "1.0.0"
+description = "Axum JSON API with typed routes, shared state, graceful shutdown and integration tests"
+kind = "project"
+tags = ["rust", "axum", "api", "tokio"]
+min_jaspe = ">=0.1.0"
+
+[[variables]]
+name = "port"
+prompt = "Default port"
+default = "3000"
+required = true
+
+[[variables]]
+name = "use_docker"
+prompt = "Include a Dockerfile?"
+kind = "bool"
+default = "false"
+
+[[conditional]]
+when = "use_docker"
+paths = ["Dockerfile*", ".dockerignore"]
+
+[hooks]
+post_create = ["cargo build"]

@@ -1,0 +1,41 @@
+schema_version = 1
+
+[project]
+name = "{{ package_name }}"
+version = "0.1.0"
+description = "{{ description }}"
+
+[dev]
+command = "npm run dev"
+
+[build]
+command = "npm run build"
+output = "dist"
+
+[env]
+file = ".env"
+
+[clean]
+paths = ["dist", "coverage"]
+deps = ["node_modules"]
+
+[tasks.test]
+command = "npm test"
+description = "Run the unit tests"
+
+[tasks.typecheck]
+command = "npm run typecheck"
+description = "Check types without emitting"
+
+[tasks.check]
+command = "npm run typecheck && npm test"
+description = "Type check and run the tests"
+
+[deploy]
+default = "archive"
+build_first = true
+
+[deploy.targets.archive]
+provider = "archive"
+source = "dist"
+destination = "releases/{name}-{version}.tar.gz"

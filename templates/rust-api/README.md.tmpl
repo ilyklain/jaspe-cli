@@ -1,0 +1,44 @@
+# {{ name }}
+
+{{ description }}
+
+A JSON API on [axum](https://github.com/tokio-rs/axum), scaffolded by Jaspe CLI.
+
+## Run
+
+```sh
+jaspe dev                      # cargo run, listens on port {{ port }}
+PORT=8080 jaspe dev            # choose another port
+curl localhost:{{ port }}/health
+```
+
+## Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/health` | Liveness probe with the crate version |
+| GET | `/items` | List items |
+| POST | `/items` | Create an item from `{"name": "..."}` (1-120 characters) |
+| GET | `/items/{id}` | Fetch one item |
+| DELETE | `/items/{id}` | Delete an item |
+
+Data is kept in memory. Swap `src/state.rs` for a database-backed implementation when you need persistence.
+
+## Everyday commands
+
+| Command | Purpose |
+| --- | --- |
+| `jaspe dev` | Run the server |
+| `jaspe build` | Optimised build in `target/release` |
+| `jaspe run check` | Clippy and tests |
+| `jaspe clean` | Remove `target/` |
+
+## Structure
+
+| Path | Contents |
+| --- | --- |
+| `src/main.rs` | Process start-up, logging and graceful shutdown |
+| `src/lib.rs` | Exposes `router` and `AppState` so tests can call the app without a socket |
+| `src/routes/` | One module per resource |
+| `src/state.rs` | The shared store |
+| `tests/api.rs` | Integration tests that drive the router in memory |

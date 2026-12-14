@@ -1,0 +1,10 @@
+[template]
+name = "github"
+version = "1.0.0"
+description = "Plugin that reads repository, release and issue data from the GitHub API"
+kind = "plugin"
+tags = ["plugin", "wasm", "github", "api"]
+min_jaspe = ">=0.1.0"
+
+[hooks]
+post_create = ["cargo build --release --target wasm32-wasip1"]

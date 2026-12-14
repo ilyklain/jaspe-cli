@@ -1,0 +1,10 @@
+[template]
+name = "rust-command"
+version = "1.0.0"
+description = "Command plugin with argument parsing, text utilities and a choice option"
+kind = "plugin"
+tags = ["plugin", "wasm", "commands"]
+min_jaspe = ">=0.1.0"
+
+[hooks]
+post_create = ["cargo build --release --target wasm32-wasip1"]

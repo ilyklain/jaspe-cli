@@ -1,0 +1,51 @@
+[plugin]
+name = "{{ package_name }}"
+version = "0.1.0"
+description = "{{ description }}"
+authors = ["{{ author }}"]
+license = "MIT"
+
+[compatibility]
+jaspe = ">=0.1.0"
+protocol = 1
+
+[entry]
+kind = "wasm"
+file = "target/wasm32-wasip1/release/{{ package_name }}.wasm"
+
+[[commands]]
+name = "get"
+description = "Send a GET request and show the response"
+usage = "jaspe {{ package_name }} get <path>"
+
+[[commands]]
+name = "post"
+description = "Send a POST request with a JSON body"
+usage = "jaspe {{ package_name }} post <path> <json>"
+
+[[commands]]
+name = "check"
+description = "Verify that the API is reachable"
+usage = "jaspe {{ package_name }} check"
+
+[capabilities]
+network = ["{{ api_host }}"]
+env = ["API_TOKEN"]
+project_config = "plugin"
+
+[[options]]
+name = "base_url"
+type = "string"
+default = "https://{{ api_host }}"
+description = "Base URL prepended to every path"
+
+[[options]]
+name = "max_body_chars"
+type = "integer"
+default = 4000
+description = "Longest response body printed as text"
+
+[limits]
+timeout_secs = 30
+memory_mb = 64
+max_output_kb = 512

@@ -1,0 +1,19 @@
+[package]
+name = "jaspe-utils"
+description = "Shared filesystem, process, validation and formatting helpers for Jaspe CLI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+flate2.workspace = true
+tar.workspace = true
+sha2.workspace = true
+which.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

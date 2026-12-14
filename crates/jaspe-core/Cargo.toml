@@ -1,0 +1,31 @@
+[package]
+name = "jaspe-core"
+description = "Command implementations and services behind Jaspe CLI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+jaspe-utils.workspace = true
+jaspe-config.workspace = true
+jaspe-cache.workspace = true
+jaspe-template.workspace = true
+jaspe-plugin.workspace = true
+jaspe-runtime.workspace = true
+jaspe-workspace.workspace = true
+jaspe-inspector.workspace = true
+anyhow.workspace = true
+globset.workspace = true
+reqwest.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,30 @@
+schema_version = 1
+
+[project]
+name = "{{ package_name }}"
+description = "{{ description }}"
+
+[build]
+task = "build"
+output = "target/wasm32-wasip1/release"
+
+[clean]
+paths = ["target", "dist"]
+
+[tasks.build]
+command = "cargo build --release --target wasm32-wasip1"
+description = "Compile the plugin to WebAssembly"
+
+[tasks.test]
+command = "cargo test"
+description = "Run the unit and integration tests"
+
+[tasks.pack]
+command = "jaspe plugin pack"
+description = "Create dist/<name>-<version>.tar.gz"
+depends = ["build"]
+
+[tasks.install]
+command = "jaspe plugin install . --force --yes"
+description = "Install the freshly built plugin into your Jaspe"
+depends = ["build"]

@@ -1,0 +1,10 @@
+[template]
+name = "basic"
+version = "1.0.0"
+description = "Minimal plugin with a configurable greeting and a context inspector"
+kind = "plugin"
+tags = ["plugin", "wasm", "starter"]
+min_jaspe = ">=0.1.0"
+
+[hooks]
+post_create = ["cargo build --release --target wasm32-wasip1"]
